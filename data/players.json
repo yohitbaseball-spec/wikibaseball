@@ -70,6 +70,16 @@
     "honors": []
   },
   {
+    "url": "players/吳宥誠.html",
+    "name": "吳宥誠",
+    "team": "苗栗石虎隊",
+    "number": "19",
+    "position": "P",
+    "nationality": "台灣",
+    "batsThrows": "右投右打",
+    "honors": []
+  },
+  {
     "url": "players/羅靖廷.html",
     "name": "羅靖廷",
     "team": "藍海虎鯨隊",
@@ -385,6 +395,16 @@
     "team": "竹科工程師隊",
     "number": "7",
     "position": "OF",
+    "nationality": "台灣",
+    "batsThrows": "右投右打",
+    "honors": []
+  },
+  {
+    "url": "players/張捷宇.html",
+    "name": "張捷宇",
+    "team": "苗栗石虎隊",
+    "number": "27",
+    "position": "C",
     "nationality": "台灣",
     "batsThrows": "右投右打",
     "honors": []
