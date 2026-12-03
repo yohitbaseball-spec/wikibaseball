@@ -14,7 +14,7 @@ all_players = []
 
 for folder, nat in folders.items():
     if not os.path.exists(folder):
-        continue
+        continue 
         
     for fname in os.listdir(folder):
         if fname.endswith('.html') and fname != 'index.html':
