@@ -1,7 +1,7 @@
 import os
 import json
 import re
-from collections import Counter
+from collections import Counter 
 
 # 定義要掃描的資料夾與對應國籍
 folders = {
