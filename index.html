@@ -408,12 +408,22 @@
         window.location.href = item.url;
       });
 
-      // 若有同名區隔提示 (item.sub)，顯示在標題旁邊
-      const subHtml = item.sub 
-        ? `<span style="font-size: 0.85em; color: #64748b; margin-left: 6px; font-weight: 400;">(${item.sub})</span>` 
+// 自動檢查 title 裡面有沒有包含括號（例如 "劉承翰 (2025)"）
+      let titleText = item.title;
+      let subText = item.sub || "";
+      
+      const match = item.title.match(/^(.*?)\s*\((.*?)\)$/);
+      if (match) {
+        titleText = match[1]; // 名字 (例如 劉承翰)
+        subText = match[2];   // 括號內的年份/球隊 (例如 2025)
+      }
+
+      const subHtml = subText 
+        ? `<span style="font-size: 0.85em; color: #64748b; margin-left: 6px; font-weight: 400;">(${subText})</span>` 
         : '';
 
-      li.innerHTML = `<a href="${item.url}"><span>${item.title}${subHtml}</span><small>${item.tag || '頁面'}</small></a>`;
+      li.innerHTML = `<a href="${item.url}"><span>${titleText}${subHtml}</span><small>${item.tag || '頁面'}</small></a>`;
+      
       resultList.appendChild(li);
     });
     
