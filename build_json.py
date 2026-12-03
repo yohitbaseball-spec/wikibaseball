@@ -81,3 +81,17 @@ with open('data/players.json', 'w', encoding='utf-8') as f:
     json.dump(all_players, f, ensure_ascii=False, indent=2)
 
 print(f"\n✅ 成功！已自動掃描並將 {len(all_players)} 位球員資料寫入 data/players.json！")
+
+# ★ 新增：同步產生首頁要用的根目錄 data.json（此時 p['name'] 已經帶有括號後綴了！）
+search_data = []
+for p in all_players:
+    search_data.append({
+        "title": p['name'],  # 這邊抓到的會是帶有 (2025) 等後綴的名字
+        "url": p['url'],
+        "tag": f"{p['nationality']}球員"
+    })
+
+with open('data.json', 'w', encoding='utf-8') as f:
+    json.dump(search_data, f, ensure_ascii=False, indent=2)
+
+print(f"✅ 已同步更新首頁的 data.json 搜尋資料庫！")
