@@ -404,12 +404,16 @@
       const li = document.createElement("li");
       li.setAttribute("data-url", item.url);
       
-      // 當滑鼠移入時，同步更新 currentFocusIndex
       li.addEventListener("click", () => {
         window.location.href = item.url;
       });
 
-      li.innerHTML = `<a href="${item.url}">${item.title}<small>${item.tag || '頁面'}</small></a>`;
+      // 若有同名區隔提示 (item.sub)，顯示在標題旁邊
+      const subHtml = item.sub 
+        ? `<span style="font-size: 0.85em; color: #64748b; margin-left: 6px; font-weight: 400;">(${item.sub})</span>` 
+        : '';
+
+      li.innerHTML = `<a href="${item.url}"><span>${item.title}${subHtml}</span><small>${item.tag || '頁面'}</small></a>`;
       resultList.appendChild(li);
     });
     
