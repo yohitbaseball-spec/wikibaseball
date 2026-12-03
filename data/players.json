@@ -507,14 +507,14 @@
   },
   {
     "url": "players/劉承翰_2025.html",
-    "name": "劉承翰",
+    "name": "劉承翰 (2025)",
     "team": "阿里山小火車隊",
     "number": "37",
     "position": "OF",
     "nationality": "台灣",
     "batsThrows": "右投右打",
     "honors": [],
-    "sub": ""
+    "sub": "2025"
   },
   {
     "url": "players/陳思翰.html",
@@ -594,6 +594,17 @@
     "sub": ""
   },
   {
+    "url": "players/劉承翰_2023.html",
+    "name": "劉承翰 (2023)",
+    "team": "藍海虎鯨隊",
+    "number": "79",
+    "position": "1B",
+    "nationality": "台灣",
+    "batsThrows": "右投右打",
+    "honors": [],
+    "sub": "2023"
+  },
+  {
     "url": "players/鄭佳豪.html",
     "name": "鄭佳豪",
     "team": "阿里山小火車隊",
@@ -606,14 +617,14 @@
   },
   {
     "url": "players/Jakub_Novák.html",
-    "name": "Jakub Novák",
+    "name": "Jakub Novák (Novák)",
     "team": "酷購樂猿隊",
     "number": "26",
     "position": "SS",
     "nationality": "台灣",
     "batsThrows": "右投右打",
     "honors": [],
-    "sub": ""
+    "sub": "Novák"
   },
   {
     "url": "players/劉子睿.html",
