@@ -160,7 +160,7 @@ function applyFilters() {
   renderPlayers(filtered);
 }
 
-// 繪製表格
+// 繪製表格（含同名同姓自動區隔顯示）
 function renderPlayers(players) {
   const tbody = document.getElementById('playerTableBody');
   if (!tbody) return;
@@ -171,13 +171,28 @@ function renderPlayers(players) {
     return;
   }
 
+  // 1. 先統計目前名單中每個名字出現幾次
+  const nameCounts = {};
+  allPlayers.forEach(p => {
+    nameCounts[p.name] = (nameCounts[p.name] || 0) + 1;
+  });
+
   players.forEach(p => {
     const tr = document.createElement('tr');
     const honorsHtml = p.honors.filter(h => h.trim()).map(h => `<span class="honor-tag">${h.trim()}</span>`).join(' ');
 
+    // 2. 如果這個人有「同名同姓」，自動從檔名或備註抓出區隔標籤（例如 _2005 會顯示成 (2005)）
+    let duplicateTag = '';
+    if (nameCounts[p.name] > 1) {
+      // 嘗試從網址抓出底線後的字，例如 players/陳冠宇_2005.html -> 抓出 2005
+      const match = p.url.match(/_([^/.]+)\.html$/);
+      const label = match ? match[1] : p.team; // 如果網址沒底線，就自動顯示他的球隊當區隔
+      duplicateTag = `<span style="font-size:0.78rem; color:#64748b; margin-left:4px;">(${label})</span>`;
+    }
+
     tr.innerHTML = `
       <td><strong>#${p.number}</strong></td>
-      <td><a href="../${p.url}" class="player-link">${p.name}</a></td>
+      <td><a href="../${p.url}" class="player-link">${p.name}</a>${duplicateTag}</td>
       <td>${p.team}</td>
       <td>${p.position}</td>
       <td>${p.nationality}</td>
