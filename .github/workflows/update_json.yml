@@ -8,6 +8,8 @@ on:
       - 'korplayers/**'
       - 'usaplayers/**'
       - 'build_json.py'
+      - 'data.json'
+      
   workflow_dispatch:
 
 jobs:
@@ -29,5 +31,5 @@ jobs:
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          git add data/players.json
+          git add data/players.json data.json
           git diff --quiet && git diff --staged --quiet || (git commit -m "auto: update data/players.json" && git push)
