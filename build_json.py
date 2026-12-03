@@ -23,9 +23,16 @@ for folder, nat in folders.items():
                 with open(filepath, 'r', encoding='utf-8-sig', errors='ignore') as f:
                     content = f.read()
                 
-                title_match = re.search(r'<title>(.*?)</title>', content, re.IGNORECASE | re.DOTALL)
-                title_text = title_match.group(1).strip() if title_match else fname.replace('.html', '')
-                name = title_text.split('-')[0].split('|')[0].strip()
+title_match = re.search(r'<title>(.*?)</title>', content, re.IGNORECASE | re.DOTALL)
+title_text = title_match.group(1).strip() if title_match else fname.replace('.html', '')
+base_name = title_text.split('-')[0].split('|')[0].strip()
+
+# ★ 檢查檔名有沒有底線（例如 劉承翰_2025.html），如果有，自動把後綴加到 name 裡面，確保名字在資料庫裡是獨一無二的！
+suffix_match = re.search(r'_([^/.]+)\.html$', fname)
+if suffix_match:
+    name = f"{base_name} ({suffix_match.group(1)})"
+else:
+    name = base_name
                 
                 def get_meta(attr_name):
                     pattern1 = rf'<meta\s+[^>]*?name=["\']{attr_name}["\']\s+[^>]*?content=["\'](.*?)["\']'
