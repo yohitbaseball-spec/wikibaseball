@@ -7,6 +7,77 @@
 },
   
   "awards": {
+    
+    "2020": {
+      "1st": {
+        "P": { "name": "-", "country": "TW" },
+        "C": { "name": "-", "country": "TW" },
+        "1B": { "name": "-", "country": "TW" },
+        "2B": { "name": "-", "country": "TW" },
+        "3B": { "name": "-", "country": "TW" },
+        "SS": { "name": "-", "country": "TW" },
+        "OF1": { "name": "-", "country": "DO" },
+        "OF2": { "name": "-", "country": "TW" },
+        "OF3": { "name": "-", "country": "TW" },
+        "DH": { "name": "-", "country": "TW" },
+        "teams": {
+          "P": "-", "C": "-", "1B": "-", "2B": "-", "3B": "-",
+          "SS": "-", "OF1": "-", "OF2": "-", "OF3": "-", "DH": "-"
+        }
+      },
+      "2nd": {
+        "P": { "name": "-", "country": "TW" },
+        "C": { "name": "-", "country": "TW" },
+        "1B": { "name": "-", "country": "TW" },
+        "2B": { "name": "-", "country": "TW" },
+        "3B": { "name": "-", "country": "TW" },
+        "SS": { "name": "-", "country": "TW" },
+        "OF1": { "name": "-", "country": "DO" },
+        "OF2": { "name": "-", "country": "TW" },
+        "OF3": { "name": "-", "country": "TW" },
+        "DH": { "name": "-", "country": "TW" },
+        "teams": {
+          "P": "-", "C": "-", "1B": "-", "2B": "-", "3B": "-",
+          "SS": "-", "OF1": "-", "OF2": "-", "OF3": "-", "DH": "-"
+        }
+      }
+    },
+    
+    "2050": {
+      "1st": {
+        "P": { "name": "-", "country": "TW" },
+        "C": { "name": "-", "country": "TW" },
+        "1B": { "name": "-", "country": "TW" },
+        "2B": { "name": "-", "country": "TW" },
+        "3B": { "name": "鄭育成", "country": "TW" },
+        "SS": { "name": "-", "country": "TW" },
+        "OF1": { "name": "-", "country": "DO" },
+        "OF2": { "name": "-", "country": "TW" },
+        "OF3": { "name": "-", "country": "TW" },
+        "DH": { "name": "-", "country": "TW" },
+        "teams": {
+          "P": "-", "C": "-", "1B": "-", "2B": "-", "3B": "北鐵狼隊",
+          "SS": "-", "OF1": "-", "OF2": "-", "OF3": "-", "DH": "-"
+        }
+      },
+      "2nd": {
+        "P": { "name": "-", "country": "TW" },
+        "C": { "name": "-", "country": "TW" },
+        "1B": { "name": "-", "country": "TW" },
+        "2B": { "name": "-", "country": "TW" },
+        "3B": { "name": "-", "country": "TW" },
+        "SS": { "name": "-", "country": "TW" },
+        "OF1": { "name": "-", "country": "DO" },
+        "OF2": { "name": "-", "country": "TW" },
+        "OF3": { "name": "-", "country": "TW" },
+        "DH": { "name": "-", "country": "TW" },
+        "teams": {
+          "P": "-", "C": "-", "1B": "-", "2B": "-", "3B": "-",
+          "SS": "-", "OF1": "-", "OF2": "-", "OF3": "-", "DH": "-"
+        }
+      }
+    },
+    
     "2051": {
       "1st": {
         "P": { "name": "林尚軒", "country": "TW" },
