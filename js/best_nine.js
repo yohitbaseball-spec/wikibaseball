@@ -154,3 +154,38 @@ function updateView() {
 }
 
 document.addEventListener('DOMContentLoaded', initBestNineData);
+
+// 假設你的 JSON 存在 data 變數中
+function initAwards(data) {
+  // 1. 取得預設世代與年份（例如 "2050s" 的第一個元素 "2052"）
+  const defaultDecade = Object.keys(data.decades)[0];
+  const yearsInDecade = data.decades[defaultDecade] || [];
+  const defaultYear = yearsInDecade[0] || '';
+
+  // 2. 更新畫面上的年份顯示文字
+  const yearDisplay = document.getElementById('selectedYearDisplay');
+  if (yearDisplay && defaultYear) {
+    yearDisplay.textContent = `${defaultYear} 年`;
+  }
+
+  // 3. 呼叫你原本渲染守位與表格的函式（傳入預設年份與第一隊 '1st'）
+  if (defaultYear) {
+    renderAward(defaultYear, '1st');
+  }
+}
+
+function renderAward(year, team = '1st') {
+  const yearDisplay = document.getElementById('selectedYearDisplay');
+  if (yearDisplay) {
+    yearDisplay.textContent = `${year} 年`;
+  }
+
+  const yearData = data.awards?.[year]?.[team];
+  if (!yearData) {
+    // 找不到該年度或該隊資料時，清空或顯示提示，不讓程式中斷
+    console.warn(`查無 ${year} 年第 ${team} 隊資料`);
+    return;
+  }
+
+  // 接著正常渲染球場 pin 與表格...
+}
