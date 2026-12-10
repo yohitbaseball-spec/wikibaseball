@@ -1,0 +1,416 @@
+/* ===== 全局變數與基礎設定 ===== */
+:root {
+  --primary-color: #1f2937;
+  --accent-color: #a5d8ff;     /* 亮點藍 */
+  --team-color: #1f2937;       /* 預設主色，可由 HTML 各區塊覆蓋 */
+  --worb-color: #ffffff;       /* 預設主色上的文字顏色 */
+  --third-color: #8ADBD5;      /* 預設輔助色 */
+  --text-main: #1f2937;        /* 主要文字深灰 */
+  --text-muted: #4b5563;       /* 次要文字 */
+  --bg-light: #f8fafc;         /* 淺色背景區隔 */
+  --border-color: #e2e8f0;     /* 現代感淡線 */
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Helvetica Neue", Arial, "Noto Sans TC", sans-serif;
+  background: #ffffff;
+  color: var(--text-main);
+  line-height: 1.7;
+}
+
+a {
+  color: #1d4ed8;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+a:hover { text-decoration: underline; }
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 20px 80px 20px;
+}
+
+/* ===== 頂部導覽列 ===== */
+.topnav {
+  display: flex;
+  gap: 10px;
+  padding: 14px 0;
+  border-bottom: 2px solid var(--border-color);
+  margin-bottom: 20px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+.topnav a { color: var(--text-muted); font-weight: 500; }
+.topnav a:hover { color: var(--team-color); }
+
+/* ===== 頁首標題 ===== */
+.header {
+  margin-bottom: 20px;
+}
+.header h1 {
+  margin: 0;
+  font-size: 2.2rem;
+  color: var(--text-main);
+  font-weight: 700;
+}
+.header .sub {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin-top: 5px;
+}
+
+/* ===== 頁面導讀區塊 ===== */
+.page-nav {
+  background: var(--bg-light);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 12px 16px;
+  margin-bottom: 35px;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+.page-nav-title {
+  font-weight: bold;
+  color: var(--team-color);
+  border-right: 2px solid var(--border-color);
+  padding-right: 15px;
+}
+.page-nav-links {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.page-nav-links a {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+.page-nav-links a:hover {
+  color: var(--primary-color);
+  text-decoration: none;
+}
+
+/* ===== 現代網格佈局 ===== */
+.main-layout {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 40px;
+  align-items: start;
+}
+
+/* ===== 左側主要內容區 ===== */
+.content-area {
+  display: flex;
+  flex-direction: column;
+  gap: 45px;
+}
+
+.section {
+  scroll-margin-top: 20px;
+}
+
+.section h2 {
+  font-size: 1.4rem;
+  color: var(--primary-color);
+  margin-top: 0;
+  margin-bottom: 18px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--primary-color);
+  position: relative;
+}
+
+/* ===== 右側基本資料欄 (Infobox) ===== */
+.infobox {
+  background: var(--bg-light);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 16px;
+  font-size: 0.9rem;
+  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+  position: sticky;
+  top: 20px;
+}
+.infobox-title {
+  background: var(--team-color);
+  color: var(--worb-color);
+  text-align: center;
+  padding: 6px;
+  font-weight: bold;
+  border-radius: 4px;
+  margin-bottom: 12px;
+}
+.infobox-logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+.infobox-logo img {
+  max-width: 140px;
+  max-height: 140px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+.infobox-section-title {
+  font-weight: bold;
+  background: #e2e8f0;
+  color: var(--text-main);
+  padding: 4px 8px;
+  margin-top: 15px;
+  margin-bottom: 8px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+}
+.profile div {
+  display: flex;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border-color);
+}
+.profile div:last-child { border-bottom: none; }
+.profile span {
+  width: 90px;
+  font-weight: 600;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+/* ===== 雜誌風圖文包裝區塊 ===== */
+.media-feature-block {
+  display: flex;
+  gap: 25px;
+  align-items: flex-start;
+  background: var(--bg-light);
+  padding: 20px;
+  border-radius: 8px;
+  margin-top: 15px;
+}
+.media-feature-block.reverse {
+  flex-direction: row-reverse;
+}
+.media-feature-block .text-p {
+  flex: 1;
+}
+
+.feature-media-box {
+  flex-shrink: 0;
+  width: 100%;
+  max-width: 260px;
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  padding: 6px;
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+  text-align: center;
+  box-sizing: border-box;
+}
+.feature-media-box img {
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  display: block;
+}
+.feature-media-box .caption {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 6px;
+  line-height: 1.4;
+}
+
+/* ===== 表格現代化設定 ===== */
+.wikitable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  margin-top: 10px;
+}
+.wikitable th {
+  background: var(--third-color);
+  border-bottom: 2px solid var(--border-color);
+  padding: 12px;
+  text-align: left;
+  width: 15%;
+  color: var(--worb-color);
+}
+.wikitable td {
+  border-bottom: 1px solid var(--border-color);
+  padding: 12px;
+}
+.player-list { display: flex; flex-wrap: wrap; gap: 10px 15px; }
+.player-no { color: var(--team-color); font-weight: bold; margin-right: 2px; }
+
+/* ===== 表格 ===== */
+table.stats {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  font-size: 0.85em;
+}
+
+table.stats th,
+table.stats td {
+  padding: 6px 8px;
+  text-align: center;
+  border-bottom: 1px solid #ddd;
+}
+
+table.stats th {
+  background: var(--team-color);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* ===== 融入你的色號 1 樣式 ===== */
+.hl-123 {
+  background: linear-gradient(transparent 60%, var(--third-color) 60%); 
+  font-weight: bold;
+  padding: 0 2px;
+  white-space: nowrap;
+}
+
+.hl-123-content {
+  position: relative;
+  padding-left: 15px;         
+  color: #374151;             
+  font-size: 0.88rem;         
+}
+.hl-123-content::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 5px;                   
+  width: 5px;
+  height: 13px;
+  background-color: var(--third-color);  
+  border-radius: 2px;
+}
+
+.decade-box {
+  max-width: 700px;
+  margin-bottom: 5px;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  text-align: center;
+}
+
+.decade-summary {
+  background-color: var(--team-color);
+  color: var(--worb-color);
+  overflow: hidden;
+  padding: 5px 7px;
+  font-size: 0.95rem;
+  font-weight: bold;
+  cursor: pointer;
+  list-style: none;
+}
+
+/* 職業賽事專用表格：極致扁平化 */
+.pro-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.80rem;
+}
+
+.pro-table th {
+  background: #F0F8FF;
+  padding: 6px;
+  border-bottom: 2px solid #cbd5e1;
+  color: #2D8EF0;
+}
+
+.pro-table td {
+  padding: 5px 8px;
+  border-bottom: 1px solid #f1f5f9;
+  text-align: center;
+}
+
+/* ===== 新聞區塊專屬細緻排版 ===== */
+.news-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.news-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  font-size: 0.80rem;
+  border-bottom: 1px dashed var(--border-color);
+  padding-bottom: 8px;
+}
+
+.news-list a {
+  color: var(--text-main);
+  text-decoration: none;
+  padding-right: 15px;
+  line-height: 1.5;
+}
+.news-list a:hover {
+  color: var(--team-color);
+  text-decoration: underline;
+}
+
+.news-date {
+  color: var(--text-muted);
+  white-space: nowrap;
+  font-size: 0.88rem;
+  flex-shrink: 0;
+}
+
+/* ===== Infobox 專用球隊顏色小方塊 ===== */
+.team-color-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+  padding-left: 4px;
+}
+
+.color-dot {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 3px;
+}
+
+/* 手機版 RWD 適應 */
+@media (max-width: 576px) {
+  .news-list li {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .news-date {
+    align-self: flex-end;
+  }
+}
+
+/* 行動裝置 RWD 適應 */
+@media (max-width: 992px) {
+  .main-layout { grid-template-columns: 1fr; }
+  .infobox { position: static; margin-bottom: 20px; }
+  .media-feature-block, .media-feature-block.reverse { flex-direction: column; align-items: center; }
+  .feature-media-box { max-width: 100%; }
+  .page-nav { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .page-nav-title { border-right: none; padding-right: 0; padding-bottom: 4px; }
+}
