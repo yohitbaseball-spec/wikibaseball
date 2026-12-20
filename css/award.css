@@ -109,7 +109,7 @@
     }
     table.stats1 th,
     table.stats1 td {
-      padding: 8px 12px;
+      padding: 6px 10px;
       border: 1px solid var(--border-color);
       text-align: center;
     }
@@ -151,7 +151,7 @@
       font-weight: 600;
       font-size: 0.78rem;
       letter-spacing: 0.03em;
-      padding: 8px 4px;
+      padding: 6px 4px;
       text-align: center;
       border-right: 1px solid rgba(255, 255, 255, 0.14);
       border-bottom: 1px solid var(--award-primary-dark);
@@ -162,7 +162,7 @@
     }
 
     table.gg-matrix tbody td {
-      padding: 7px 3px;
+      padding: 5px 3px;
       text-align: center;
       vertical-align: middle;
       border-bottom: 1px solid var(--border-color);
