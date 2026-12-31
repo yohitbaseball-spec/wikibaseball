@@ -90,72 +90,106 @@
       <p>若是在2001～2026、2034～2035，由於僅一組的最佳十人評選，因此第二隊為空；2027～2033兩聯盟時期，第一隊指的是OO聯盟、第二隊指的是XX聯盟</p>
     </section>
 
-    <!-- 控制區塊：第一隊/第二隊切換 + 改良版年度選擇器 -->
-    <div class="control-panel">
+     <section class="award-intro">
+      <h2>歷年得獎者</h2>
+      年度第一隊：
+      <table class="stats1">
+          <thead>
+              <tr>
+                  <th style="width: 9%;">年度</th>
+                  <th style="width: 9%;">投手</th>
+                  <th style="width: 9%;">捕手</th>
+                  <th style="width: 9%;">一壘手</th>
+                  <th style="width: 9%;">二壘手</th>
+                  <th style="width: 9%;">三壘手</th>
+                  <th style="width: 9%;">游擊手</th>
+                  <th style="width: 9%;">外野手</th>
+                  <th style="width: 9%;">外野手</th>
+                  <th style="width: 9%;">外野手</th>
+                  <th style="width: 10%;">指定打擊</th>
+              </tr>
+          </thead>
+          <tbody>
+              
+              <tr>
+                  <td>2052</td>
+                  <td>江唯哲</td>
+                  <td><a href="../players/蕭培郡.html">蕭培郡</a></td>
+                  <td><a href="../players/周祐庭.html">周祐庭</a></td>
+                  <td><a href="../players/陳祐廷.html">陳祐廷</a></td>
+                  <td><a href="../players/鍾岳霖.html">鍾岳霖</a></td>
+                  <td><a href="../players/余宥達.html">余宥達</a></td>
+                  <td><a href="../domplayers/Leonel Reyes.html">Leonel Reyes</a></td>
+                  <td><a href="../players/李俊熙.html">李俊熙</a></td>
+                  <td><a href="../players/鍾詩晟.html">鍾詩晟</a></td>
+                  <td><a href="../players/胡翔羽.html">胡翔羽</a></td>
+              </tr>
+              
+              <tr>
+                  <td>2051</td>
+                  <td><a href="../players/林尚軒.html">林尚軒</a></td>
+                  <td><a href="../players/廖冠任.html">廖冠任</a></td>
+                  <td><a href="../players/李政宇.html">李政宇</a></td>
+                  <td><a href="../players/林佳恩.html">林佳恩</a></td>
+                  <td><a href="../players/宋昌紘.html">宋昌紘</a></td>
+                  <td><a href="../players/余宥達.html">余宥達</a></td>
+                  <td><a href="../domplayers/Leonel Reyes.html">Leonel Reyes</a></td>
+                  <td><a href="../players/楊庭安.html">楊庭安</a></td>
+                  <td><a href="../players/蘇靖恆.html">蘇靖恆</a></td>
+                  <td><a href="../players/徐子凡.html">徐子凡</a></td>
+              </tr>
+
+              <tr>
+                  <td>2041</td>
+                  <td>-</td>
+                  <td>-</td>
+                  <td>-</td>
+                  <td>-</td>
+                  <td>-</td>
+                  <td>-</td>
+                  <td>-</td>
+                  <td>-</td>
+                  <td>-</td>
+                  <td>-</td>
+              </tr>
+              
+
+                <tr>
+                  <td>2036</td>
+                  <td>-</td>
+                  <td>-</td>
+                  <td>-</td>
+                  <td>-</td>
+                  <td>-</td>
+                  <td>-</td>
+                  <td>-</td>
+                  <td>-</td>
+                  <td>-</td>
+                  <td>-</td>
+              </tr>
+
+              <tr>
+                  <td>模板</td>
+                  <td>-</td>
+                  <td>-</td>
+                  <td>-</td>
+                  <td>-</td>
+                  <td>-</td>
+                  <td>-</td>
+                  <td>-</td>
+                  <td>-</td>
+                  <td>-</td>
+                  <td>-</td>
+              </tr>
+              
+             
+              
+          </tbody>
+      </table>
       
-      <!-- 第一隊 / 第二隊 切換鈕 -->
-      <div class="team-toggle-wrapper">
-        <div class="team-toggle">
-          <button class="team-btn active" id="btnTeam1" onclick="switchTeam('1st')">🏆 第一隊 (First Team)</button>
-          <button class="team-btn" id="btnTeam2" onclick="switchTeam('2nd')">🥈 第二隊 (Second Team)</button>
-        </div>
-        <div class="current-selection-badge">
-          <span id="selectedYearDisplay">2054 年</span> · <span id="selectedTeamDisplay">第一隊獲獎名單</span>
-        </div>
-      </div>
+      
+    </section>
 
-      <!-- 新版整合型年度切換器 -->
-      <div class="year-selector-container">
-        <!-- 上層：世代膠囊標籤 -->
-        <div class="decade-bar">
-          <button class="decade-pill active" onclick="selectDecade('2050s')">2050s</button>
-          <button class="decade-pill" onclick="selectDecade('2040s')">2040s</button>
-          <button class="decade-pill" onclick="selectDecade('2030s')">2030s</button>
-          <button class="decade-pill" onclick="selectDecade('2020s')">2020s</button>
-        </div>
-        <!-- 下層：年份滑動軌道 + 下拉選單 -->
-        <div class="year-bar-wrapper">
-          <select class="quick-year-select" id="yearSelectDropdown" onchange="onYearDropdownChange(this.value)">
-            <!-- 由 JS 動態生成選項 -->
-          </select>
-          <div class="year-buttons-scroll" id="yearButtons">
-            <!-- 由 JS 動態生成年份按鈕 -->
-          </div>
-        </div>
-      </div>
-
-    </div>
-
-    <!-- 10 守位棒球場配置 -->
-    <div class="field-container">
-      <div class="field-diamond"></div>
-      <div class="field-infield-grass"></div>
-
-      <div class="player-pin pos-P"><span class="pos-tag">P</span><span id="pin-P">-</span></div>
-      <div class="player-pin pos-C"><span class="pos-tag">C</span><span id="pin-C">-</span></div>
-      <div class="player-pin pos-1B"><span class="pos-tag">1B</span><span id="pin-1B">-</span></div>
-      <div class="player-pin pos-2B"><span class="pos-tag">2B</span><span id="pin-2B">-</span></div>
-      <div class="player-pin pos-3B"><span class="pos-tag">3B</span><span id="pin-3B">-</span></div>
-      <div class="player-pin pos-SS"><span class="pos-tag">SS</span><span id="pin-SS">-</span></div>
-      <div class="player-pin pos-OF1"><span class="pos-tag">OF</span><span id="pin-OF1">-</span></div>
-      <div class="player-pin pos-OF2"><span class="pos-tag">OF</span><span id="pin-OF2">-</span></div>
-      <div class="player-pin pos-OF3"><span class="pos-tag">OF</span><span id="pin-OF3">-</span></div>
-      <div class="player-pin pos-DH"><span class="pos-tag">DH</span><span id="pin-DH">-</span></div>
-    </div>
-
-    <!-- 獲獎名單表格 -->
-    <table class="stats">
-      <thead>
-        <tr>
-          <th style="width: 20%;">位置</th>
-          <th style="width: 40%;">獲獎球員</th>
-          <th style="width: 40%;">所屬球隊</th>
-        </tr>
-      </thead>
-      <tbody id="awardTableBody">
-        <!-- JS 動態渲染 -->
-      </tbody>
-    </table>
 
     <!-- 歷年獎項導覽區塊 (Navbox) -->
 <nav class="award-navbox">
